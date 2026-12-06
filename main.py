@@ -63,6 +63,9 @@ def main() -> int:
             raise ValueError("entry.txt did not read back as written")
     # Grader reads /output as another user: make the file world-readable.
     os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    # Verify the grader can read it: the world-readable bit must be set.
+    if not os.stat(path).st_mode & stat.S_IROTH:
+        raise ValueError("entry.txt is not world-readable")
     print(line)
     return 0
 
