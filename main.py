@@ -40,7 +40,6 @@ ENTRY_LINE = (
 )
 
 
-
 def main() -> None:
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     path = os.path.join(output_dir, "entry.txt")
@@ -51,7 +50,6 @@ def main() -> None:
     if os.path.getsize(path) != len((ENTRY_LINE + "\n").encode("utf-8")):
         raise ValueError("entry.txt byte length mismatch")
     print(ENTRY_LINE)
-
 
 
 if __name__ == "__main__":
